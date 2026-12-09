@@ -255,3 +255,81 @@ main {
         font-size: 2rem;
     }
 }
+
+/* ==========================================================================
+   Section Nos Valeurs (US 3) - Cartes avec image en fond
+   ========================================================================== */
+.section-alt {
+    background-color: #f2ede4;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 3rem;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 0.6rem;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.valeurs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.8rem;
+}
+
+.valeur-card {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 290px;
+    display: flex;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.valeur-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.valeur-overlay {
+    width: 100%;
+    padding: 1.8rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(
+        to top,
+        rgba(20, 30, 18, 0.88) 0%,
+        rgba(20, 30, 18, 0.55) 60%,
+        rgba(20, 30, 18, 0.25) 100%
+    );
+    color: var(--white);
+}
+
+.valeur-overlay h3 {
+    font-size: 1.25rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 0.6rem;
+}
+
+.valeur-overlay p {
+    font-size: 0.93rem;
+    color: #f0f0f0;
+    line-height: 1.55;
+}

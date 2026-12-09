@@ -10,6 +10,28 @@ $ferme = [
         ['valeur' => '100 %', 'label' => 'cuisine maison & produits fermiers'],
         ['valeur' => '4', 'label' => 'chambres d’hôtes de charme']
     ],
+'valeurs' => [
+    [
+        'titre' => 'Agriculture raisonnée',
+        'description' => 'Nous cultivons nos terres dans le respect des cycles naturels, sans pesticides chimiques, pour préserver la biodiversité locale.',
+        'image' => 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80'
+    ],
+    [
+        'titre' => 'Circuit ultra-court',
+        'description' => 'Du champ à l’assiette, il n’y a que quelques pas : nos viandes, fruits et légumes sont produits directement sur l’exploitation.',
+        'image' => 'https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=800&q=80'
+    ],
+    [
+        'titre' => 'Accueil & Convivialité',
+        'description' => 'Nous prenons le temps d’échanger sur notre métier, de faire visiter la ferme et de partager des moments authentiques.',
+        'image' => 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80'
+    ],
+    [
+        'titre' => 'Bien-être animal',
+        'description' => 'Nos animaux grandissent en plein air dans nos prairies et sont nourris avec les céréales récoltées sur le domaine.',
+        'image' => 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80'
+    ]
+],
     'image_hero' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80',
     'image_presentation' => 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80'
 ];

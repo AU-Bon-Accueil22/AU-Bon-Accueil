@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/bdd.php';
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -50,7 +49,7 @@ require_once __DIR__ . '/bdd.php';
 
                     <!-- Chiffres clés de l'exploitation -->
                     <div class="chiffres-grid">
-                        <?php foreach ($ferme['chiffres_cles'] as$chiffre): ?>
+                        <?php foreach ($ferme['chiffres_cles'] as $chiffre): ?>
                             <div class="chiffre-item">
                                 <strong><?= htmlspecialchars($chiffre['valeur']) ?></strong>
                                 <span><?= htmlspecialchars($chiffre['label']) ?></span>
@@ -65,10 +64,28 @@ require_once __DIR__ . '/bdd.php';
             </div>
         </section>
 
-        <!-- Emplacements prévus pour les prochaines US du Sprint 1 :
-             - US 2 : Présentation des propriétaires et des équipes
-             - US 3 : Nos Valeurs
-        -->
+        <!-- Emplacement prévu pour US 2 : Présentation des propriétaires et des équipes -->
+
+        <!-- US 3 : Nos Valeurs -->
+        <section id="nos-valeurs" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nos Valeurs</h2>
+                    <p>Les engagements qui guident notre travail quotidien à la ferme et en cuisine.</p>
+                </div>
+
+                <div class="valeurs-grid">
+                    <?php foreach (($ferme['valeurs'] ?? []) as $valeur): ?>
+                        <article class="valeur-card" style="background-image: url('<?= htmlspecialchars($valeur['image']) ?>');">
+                            <div class="valeur-overlay">
+                                <h3><?= htmlspecialchars($valeur['titre']) ?></h3>
+                                <p><?= htmlspecialchars($valeur['description']) ?></p>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Pied de page avec lien vers US 25 (Mentions légales) -->
