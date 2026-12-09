@@ -1,12 +1,14 @@
+<?php
+require_once __DIR__ . '/bdd.php';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mentions légales – Au Bon Accueil, ferme auberge</title>
-  <!-- À REMPLACER : lien vers la feuille de style commune de l'US4 -->
-  <!-- <link rel="stylesheet" href="css/style.css"> -->
-  <!-- Style minimal provisoire : à supprimer quand le CSS commun est en place -->
+  <link rel="stylesheet" href="../CSS/style.css">
   <style>
     body { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; margin: 0; }
     main { max-width: 800px; margin: 0 auto; padding: 1rem; }
@@ -18,7 +20,20 @@
 </head>
 <body>
 
-  <!-- À REMPLACER : en-tête et navigation partagés (US4) -->
+  <header class="navbar">
+        <div class="container nav-content">
+            <a href="Presentation.php" class="logo"><?= htmlspecialchars($ferme['nom']) ?></a>
+            <nav aria-label="Navigation principale">
+                <ul class="nav-links">
+                    <li><a href="Presentation.php">Accueil</a></li>
+                    <li><a href="restaurant.php">Restaurant</a></li>
+                    <li><a href="boutique.php">Boutique</a></li>
+                    <li><a href="chambres.php">Chambres d'hôtes</a></li>
+                    <li><a href="contact.php">Accès & Horaires</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
   <main>
     <h1>Mentions légales</h1>
@@ -150,7 +165,12 @@
     </section>
   </main>
 
-  <!-- À REMPLACER : pied de page partagé (US4), avec le lien « Mentions légales » -->
+ <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($ferme['nom']) ?> — Tous droits réservés.</p>
+            <a href="mentions-legales.php">Mentions légales</a>
+        </div>
+    </footer>
 
 </body>
 </html>
