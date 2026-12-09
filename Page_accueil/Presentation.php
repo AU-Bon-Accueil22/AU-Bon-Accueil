@@ -1,28 +1,18 @@
 <?php
-// Données dynamiques de la ferme (facilement modifiables ou connectables à une BDD plus tard)
+// Données de l'US 1 : Présentation de la ferme auberge
 $ferme = [
-    'nom' => 'La Ferme Auberge du Val Vert',
-    'accroche' => 'Cuisine paysanne authentique, produits de notre élevage et accueil chaleureux au cœur de la campagne.',
-    'horaires' => 'Ouvert du vendredi soir au dimanche midi — Sur réservation uniquement',
-    'telephone' => '02 43 00 00 00',
-    'adresse' => 'Lieu-dit Le Val Vert, 53000 Laval',
-    'specialites' => [
-        [
-            'titre' => 'Produits de la ferme',
-            'description' => 'Volailles fermières élevées en plein air, légumes du potager bio et fromages affinés sur place.',
-            'image' => 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=800&q=80'
-        ],
-        [
-            'titre' => 'Table d’hôtes & Terroir',
-            'description' => 'Menus uniques élaborés au fil des saisons avec les récoltes du matin et recettes traditionnelles.',
-            'image' => 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80'
-        ],
-        [
-            'titre' => 'Séjour au calme',
-            'description' => 'Trois chambres d’hôtes rénovées en pierre et bois avec vue directe sur les prairies.',
-            'image' => 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80'
-        ]
-    ]
+    'nom' => 'La Ferme Auberge des Trois Chênes',
+    'accroche' => 'De la terre à l’assiette : découvrez une exploitation agricole vivante, une table authentique et des chambres au cœur de la nature.',
+    'histoire_titre' => 'Bienvenue dans notre ferme auberge',
+    'histoire_p1' => 'Nichée au cœur du bocage, notre ferme auberge perpétue un savoir-faire agricole traditionnel depuis trois générations. Sur nos terres, nous cultivons nos fruits et légumes de saison et élevons nos animaux en plein air dans le respect du bien-être animal et de l’environnement.',
+    'histoire_p2' => 'Plus qu’un simple restaurant ou un lieu d’hébergement, la ferme auberge est un lieu de partage. Nous vous accueillons toute l’année pour savourer une cuisine du terroir élaborée avec les produits de l’exploitation, faire le plein de produits fermiers à la boutique ou séjourner au calme dans l’une de nos quatre chambres d’hôtes.',
+    'chiffres_cles' => [
+        ['valeur' => '45 ha', 'label' => 'de terres cultivées et prairies'],
+        ['valeur' => '100 %', 'label' => 'cuisine maison & produits fermiers'],
+        ['valeur' => '4', 'label' => 'chambres d’hôtes de charme']
+    ],
+    'image_hero' => 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80',
+    'image_presentation' => 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80'
 ];
 ?>
 <!DOCTYPE html>
@@ -30,94 +20,76 @@ $ferme = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($ferme['nom']) ?> - Accueil</title>
+    <title><?= htmlspecialchars($ferme['nom']) ?> — Accueil</title>
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
 <body>
 
-    <!-- En-tête et navigation -->
+    <!-- Barre de navigation alignée sur les pages "Must" du backlog -->
     <header class="navbar">
         <div class="container nav-content">
             <a href="index.php" class="logo"><?= htmlspecialchars($ferme['nom']) ?></a>
-            <nav>
+            <nav aria-label="Navigation principale">
                 <ul class="nav-links">
-                    <li><a href="#presentation">La Ferme</a></li>
-                    <li><a href="#savoir-faire">Nos Produits</a></li>
-                    <li><a href="#infos">Infos & Réservation</a></li>
+                    <li><a href="index.php" class="active">Accueil</a></li>
+                    <li><a href="restaurant.php">Restaurant</a></li>
+                    <li><a href="boutique.php">Boutique</a></li>
+                    <li><a href="chambres.php">Chambres d'hôtes</a></li>
+                    <li><a href="contact.php">Accès & Horaires</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Bannière principale (Hero) -->
-    <section class="hero">
+    <!-- Bannière d'accueil (Hero) -->
+    <section class="hero" style="background-image: url('<?= htmlspecialchars($ferme['image_hero']) ?>');">
         <div class="hero-overlay">
             <div class="container hero-content">
-                <h1>Bienvenue à <?= htmlspecialchars($ferme['nom']) ?></h1>
+                <span class="badge-terroir">Exploitation Agricole • Table Fermière • Hébergement</span>
+                <h1><?= htmlspecialchars($ferme['nom']) ?></h1>
                 <p><?= htmlspecialchars($ferme['accroche']) ?></p>
-                <a href="#infos" class="btn-primary">Réserver une table</a>
+                <a href="#presentation-ferme" class="btn-primary">Découvrir le domaine</a>
             </div>
         </div>
     </section>
 
-    <!-- Présentation de la Ferme Auberge -->
     <main>
-        <section id="presentation" class="section container">
+        <!-- US 1 : Présentation générale de la ferme auberge -->
+        <section id="presentation-ferme" class="section container">
             <div class="presentation-grid">
                 <div class="presentation-text">
-                    <h2>Une histoire de famille et de passion</h2>
-                    <p>
-                        Installée sur 35 hectares de prairies naturelles, notre ferme auberge vous ouvre ses portes pour partager le goût des choses simples. Ici, plus de 80 % des ingrédients servis dans votre assiette proviennent directement de notre exploitation.
-                    </p>
-                    <p>
-                        De l'élevage respectueux de nos animaux jusqu'à la cuisson au feu de bois, nous valorisons un circuit ultra-court, transparent et gourmand.
-                    </p>
-                </div>
-                <div class="presentation-image">
-                    <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=800&q=80" alt="Paysage de la ferme">
-                </div>
-            </div>
-        </section>
+                    <h2><?= htmlspecialchars($ferme['histoire_titre']) ?></h2>
+                    <p><?= htmlspecialchars($ferme['histoire_p1']) ?></p>
+                    <p><?= htmlspecialchars($ferme['histoire_p2']) ?></p>
 
-        <!-- Cartes de présentation (Savoir-faire) -->
-        <section id="savoir-faire" class="section bg-light">
-            <div class="container">
-                <h2 class="section-title">Ce qui fait notre identité</h2>
-                <div class="cards-grid">
-                    <?php foreach ($ferme['specialites'] as $item): ?>
-                        <article class="card">
-                            <img src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['titre']) ?>">
-                            <div class="card-body">
-                                <h3><?= htmlspecialchars($item['titre']) ?></h3>
-                                <p><?= htmlspecialchars($item['description']) ?></p>
+                    <!-- Chiffres clés de l'exploitation -->
+                    <div class="chiffres-grid">
+                        <?php foreach ($ferme['chiffres_cles'] as$chiffre): ?>
+                            <div class="chiffre-item">
+                                <strong><?= htmlspecialchars($chiffre['valeur']) ?></strong>
+                                <span><?= htmlspecialchars($chiffre['label']) ?></span>
                             </div>
-                        </article>
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+
+                <div class="presentation-image">
+                    <img src="<?= htmlspecialchars($ferme['image_presentation']) ?>" alt="Vue sur la ferme auberge et ses prairies">
                 </div>
             </div>
         </section>
 
-        <!-- Informations pratiques -->
-        <section id="infos" class="section container infos-box">
-            <h2>Venir nous rendre visite</h2>
-            <p class="horaires"><?= htmlspecialchars($ferme['horaires']) ?></p>
-            <div class="infos-details">
-                <div>
-                    <strong>Adresse :</strong><br>
-                    <?= htmlspecialchars($ferme['adresse']) ?>
-                </div>
-                <div>
-                    <strong>Réservation par téléphone :</strong><br>
-                    <a href="tel:<?= str_replace(' ', '', $ferme['telephone']) ?>"><?= htmlspecialchars($ferme['telephone']) ?></a>
-                </div>
-            </div>
-        </section>
+        <!-- Emplacements prévus pour les prochaines US du Sprint 1 :
+             - US 2 : Présentation des propriétaires et des équipes
+             - US 3 : Nos Valeurs
+        -->
     </main>
 
-    <!-- Pied de page -->
+    <!-- Pied de page avec lien vers US 25 (Mentions légales) -->
     <footer class="footer">
-        <div class="container">
+        <div class="container footer-content">
             <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($ferme['nom']) ?> — Tous droits réservés.</p>
+            <a href="mentions-legales.php">Mentions légales</a>
         </div>
     </footer>
 
