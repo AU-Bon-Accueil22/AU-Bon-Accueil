@@ -45,7 +45,6 @@ $ferme = [
     <section class="hero" style="background-image: url('<?= htmlspecialchars($ferme['image_hero']) ?>');">
         <div class="hero-overlay">
             <div class="container hero-content">
-                <span class="badge-terroir">Exploitation Agricole • Table Fermière • Hébergement</span>
                 <h1><?= htmlspecialchars($ferme['nom']) ?></h1>
                 <p><?= htmlspecialchars($ferme['accroche']) ?></p>
                 <a href="#presentation-ferme" class="btn-primary">Découvrir le domaine</a>
